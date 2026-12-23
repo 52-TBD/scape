@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import {
   can, CLIENT_WRITABLE, wouldCycle, type SyncOp, type SyncPullResult, type SyncPushResult, type SyncTable,
   type SyncRecordMap, type User, type PublicUser, type Folder, type AudioInfo,
-} from '@aidenlive/scape-core';
+} from '@stationapps/scape-core';
 import { applyTrackArtwork } from '../artwork.ts';
 import type { Ctx } from '../context.ts';
 import { HttpError, bad, requireUser } from '../http.ts';

@@ -4,7 +4,7 @@
 // no artwork of its own takes it from its first version that has some.
 import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import { extOf, uuid, type Track } from '@aidenlive/scape-core';
+import { extOf, uuid, type Track } from '@stationapps/scape-core';
 import type { Ctx } from './context.ts';
 import type { BlobRow } from './storage.ts';
 

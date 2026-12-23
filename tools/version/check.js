@@ -48,7 +48,7 @@ for (const p of pkgFiles) {
   found.push([rel(p), j.version]);
   for (const field of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']) {
     for (const [dep, spec] of Object.entries(j[field] ?? {})) {
-      if (dep.startsWith('@aidenlive/scape-') && !String(spec).startsWith('workspace:')) pins.push([`${rel(p)} ${field}.${dep}`, String(spec).replace(/^[\^~=]/, '')]);
+      if (dep.startsWith('@stationapps/scape-') && !String(spec).startsWith('workspace:')) pins.push([`${rel(p)} ${field}.${dep}`, String(spec).replace(/^[\^~=]/, '')]);
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@aidenlive/scape-cli",
+  "name": "@stationapps/scape-cli",
   "version": "1.0.0",
   "private": true,
   "type": "module",

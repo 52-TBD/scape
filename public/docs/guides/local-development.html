@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="" width="28" height="28">Scape</a>
-<nav class="site-nav" aria-label="Site"><a href="../index.html" aria-current="page">Docs</a><a href="../../design/index.html">Design</a><a href="../../system/index.html">System</a><a href="../../llm.txt">llm.txt</a><a href="../../../index.html">Get Scape</a></nav>
+<nav class="site-nav" aria-label="Site"><a href="../index.html" aria-current="page">Docs</a><a href="../../design/index.html">Design</a><a href="../../system/index.html">System</a><a href="../../llms.txt">llms.txt</a></nav>
 </div></header>
 <main id="main">
 <div class="wrap docs">
@@ -67,9 +67,9 @@ make down         # stop it
 </tbody></table></div>
 <h2 id="changing-things-that-generate-other-things">Changing things that generate other things</h2>
 <div class="table"><table><thead><tr><th>You edit</th><th>Then run</th><th>It regenerates</th></tr></thead><tbody>
-<tr><td><code>packages/core/src/routes.ts</code> or <code>schemas.ts</code></td><td><code>make site</code></td><td><code>api/openapi.yaml</code>, the API pages, <code>public/llm.txt</code></td></tr>
+<tr><td><code>packages/core/src/routes.ts</code> or <code>schemas.ts</code></td><td><code>make site</code></td><td><code>api/openapi.yaml</code>, the API pages, <code>public/llms.txt</code></td></tr>
 <tr><td><code>public/design/overrides.json</code></td><td><code>make site</code></td><td>Both <code>tokens.css</code> files, <code>tokens.json</code>, <code>public/design/DESIGN.md</code>, the design kit page</td></tr>
-<tr><td>Anything in <code>docs/</code>, <code>AGENTS.md</code>, <code>CHANGELOG.md</code>, <code>ROADMAP.md</code>, <code>SECURITY.md</code>, <code>CONTRIBUTORS.md</code></td><td><code>make site</code></td><td><code>public/docs/</code>, <code>public/llm.txt</code>, <code>index.html</code></td></tr>
+<tr><td>Anything in <code>docs/</code>, <code>AGENTS.md</code>, <code>CHANGELOG.md</code>, <code>ROADMAP.md</code>, <code>SECURITY.md</code>, <code>CONTRIBUTORS.md</code></td><td><code>make site</code></td><td><code>public/docs/</code>, <code>public/llms.txt</code>, <code>index.html</code></td></tr>
 <tr><td>A server route</td><td>Add it to <code>routes.ts</code> too</td><td>The server test fails until the two agree</td></tr>
 </tbody></table></div>
 <p><code>make validate</code> fails when any generated file is stale, so CI catches a forgotten <code>make site</code>.</p>
@@ -82,10 +82,10 @@ make down         # stop it
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="footer-cols">
-<div><h2>Product</h2><ul><li><a href="../../index.html">Overview</a></li><li><a href="../../../index.html">Get Scape</a></li><li><a href="../../design/index.html">Design kit</a></li><li><a href="../../system/index.html">System</a></li></ul></div>
+<div><h2>Product</h2><ul><li><a href="../../index.html">Overview</a></li><li><a href="../../design/index.html">Design kit</a></li><li><a href="../../system/index.html">System</a></li></ul></div>
 <div><h2>Docs</h2><ul><li><a href="../index.html">Documentation</a></li><li><a href="local-development.html">Local development</a></li><li><a href="self-hosting.html">Self-hosting</a></li><li><a href="../api.html">HTTP API</a></li></ul></div>
-<div><h2>Agents</h2><ul><li><a href="../../llm.txt">llm.txt</a></li><li><a href="../project/agents.html">AGENTS.md</a></li><li><a href="agents.html">CLI and MCP</a></li><li><a href="../openapi.yaml">OpenAPI</a></li></ul></div>
-<div><h2>Project</h2><ul><li><a href="../project/changelog.html">Changelog</a></li><li><a href="../project/roadmap.html">Roadmap</a></li><li><a href="../project/security.html">Security</a></li><li><a href="https://github.com/aidenlive/Scape">Source</a></li></ul></div>
+<div><h2>Agents</h2><ul><li><a href="../../llms.txt">llms.txt</a></li><li><a href="../project/agents.html">AGENTS.md</a></li><li><a href="agents.html">CLI and MCP</a></li><li><a href="../openapi.yaml">OpenAPI</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="../project/changelog.html">Changelog</a></li><li><a href="../project/roadmap.html">Roadmap</a></li><li><a href="../project/security.html">Security</a></li><li><a href="https://github.com/stationapps/scape">Source</a></li></ul></div>
 </div>
 <p class="footer-line">© 2026 · Scape · 1.0.0 · AGPL-3.0-or-later</p>
 </div></footer>

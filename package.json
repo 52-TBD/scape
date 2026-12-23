@@ -9,12 +9,12 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "pnpm -r --parallel --filter @aidenlive/scape-server --filter @aidenlive/scape-web dev",
-    "build": "pnpm --filter @aidenlive/scape-core build && pnpm --filter @aidenlive/scape-web build && pnpm --filter @aidenlive/scape-server build",
-    "start": "pnpm --filter @aidenlive/scape-server start",
+    "dev": "pnpm -r --parallel --filter @stationapps/scape-server --filter @stationapps/scape-web dev",
+    "build": "pnpm --filter @stationapps/scape-core build && pnpm --filter @stationapps/scape-web build && pnpm --filter @stationapps/scape-server build",
+    "start": "pnpm --filter @stationapps/scape-server start",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "native:sync": "pnpm --filter @aidenlive/scape-native sync"
+    "native:sync": "pnpm --filter @stationapps/scape-native sync"
   },
   "devDependencies": {
     "marked": "^16.4.2",

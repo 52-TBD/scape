@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { can, COVER_COLORS, formatTime, ROLE_LABELS, type Member, type Role } from '@aidenlive/scape-core';
+import { can, COVER_COLORS, formatTime, ROLE_LABELS, type Member, type Role } from '@stationapps/scape-core';
 import { coverVar } from '../lib/tokens';
 import { Page } from '../App';
 import { Icon } from '../components/Icon';

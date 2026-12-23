@@ -1,5 +1,5 @@
 import { DatabaseSync, type StatementSync } from 'node:sqlite';
-import type { SyncTable, SyncRecordMap } from '@aidenlive/scape-core';
+import type { SyncTable, SyncRecordMap } from '@stationapps/scape-core';
 
 export type Row = Record<string, unknown>;
 

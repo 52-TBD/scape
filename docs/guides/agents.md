@@ -8,7 +8,7 @@ From a checkout, after `pnpm install`:
 
 ```sh
 node apps/cli/bin/scape.mjs help
-pnpm --silent --filter @aidenlive/scape-cli run scape help   # same, through pnpm
+pnpm --silent --filter @stationapps/scape-cli run scape help   # same, through pnpm
 ```
 
 To get a `scape` command on your `PATH`:

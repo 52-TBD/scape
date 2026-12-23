@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   can, describeAudio, formatBytes, formatTime, MUSICAL_KEYS, parseTime, type Comment, type StemModel, type Version,
-} from '@aidenlive/scape-core';
+} from '@stationapps/scape-core';
 import { Page } from '../App';
 import { Icon } from '../components/Icon';
 import { Artwork, Avatar, Empty, MenuButton, Range, Segmented, Tabs, useConfirm, announce } from '../components/ui';

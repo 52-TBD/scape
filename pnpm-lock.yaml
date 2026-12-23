@@ -53,7 +53,7 @@ importers:
         specifier: ^5.6.1
         version: 5.12.8
     devDependencies:
-      '@aidenlive/scape-core':
+      '@stationapps/scape-core':
         specifier: workspace:*
         version: link:../../packages/core
       '@types/node':
@@ -71,7 +71,7 @@ importers:
 
   apps/web:
     dependencies:
-      '@aidenlive/scape-core':
+      '@stationapps/scape-core':
         specifier: workspace:*
         version: link:../../packages/core
       '@fontsource-variable/geist':

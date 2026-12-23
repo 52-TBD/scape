@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="" width="28" height="28">Scape</a>
-<nav class="site-nav" aria-label="Site"><a href="../index.html" aria-current="page">Docs</a><a href="../../design/index.html">Design</a><a href="../../system/index.html">System</a><a href="../../llm.txt">llm.txt</a><a href="../../../index.html">Get Scape</a></nav>
+<nav class="site-nav" aria-label="Site"><a href="../index.html" aria-current="page">Docs</a><a href="../../design/index.html">Design</a><a href="../../system/index.html">System</a><a href="../../llms.txt">llms.txt</a></nav>
 </div></header>
 <main id="main">
 <div class="wrap docs">
@@ -50,8 +50,8 @@
 <p>One native SwiftUI app, not the web client in a shell. Build, test and architecture: <a href="apple.html">the Apple guide</a>. The shells it replaced are archived: Capacitor iOS in <code>.archives/removal-safe/capacitor-ios/</code>, Tauri macOS in <code>.archives/removal-safe/tauri-macos/</code>.</p>
 <h2 id="android">Android</h2>
 <p>Requires the Android SDK (API 36) and JDK 21, or Android Studio.</p>
-<pre><code class="language-sh">pnpm --filter @aidenlive/scape-native android         # open in Android Studio
-pnpm --filter @aidenlive/scape-native android:build   # ./gradlew assembleDebug
+<pre><code class="language-sh">pnpm --filter @stationapps/scape-native android         # open in Android Studio
+pnpm --filter @stationapps/scape-native android:build   # ./gradlew assembleDebug
 </code></pre>
 <p><code>AndroidManifest.xml</code> adds <code>RECORD_AUDIO</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>POST_NOTIFICATIONS</code>, <code>WAKE_LOCK</code>, share/view intent filters for <code>audio/*</code>, <code>adjustResize</code>, and the <code>MediaPlaybackService</code>. Edge-to-edge is handled by Capacitor&#39;s <code>SystemBars</code> (<code>insetsHandling: native</code>, <code>viewport-fit=cover</code>), so the web app&#39;s <code>env(safe-area-inset-*)</code> padding applies.</p>
 <h3 id="scapemedia-plugin"><code>ScapeMedia</code> plugin</h3>
@@ -81,10 +81,10 @@ media?.addListener(&#39;action&#39;, ({ action }) =&gt; { /* play | pause | next
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="footer-cols">
-<div><h2>Product</h2><ul><li><a href="../../index.html">Overview</a></li><li><a href="../../../index.html">Get Scape</a></li><li><a href="../../design/index.html">Design kit</a></li><li><a href="../../system/index.html">System</a></li></ul></div>
+<div><h2>Product</h2><ul><li><a href="../../index.html">Overview</a></li><li><a href="../../design/index.html">Design kit</a></li><li><a href="../../system/index.html">System</a></li></ul></div>
 <div><h2>Docs</h2><ul><li><a href="../index.html">Documentation</a></li><li><a href="local-development.html">Local development</a></li><li><a href="self-hosting.html">Self-hosting</a></li><li><a href="../api.html">HTTP API</a></li></ul></div>
-<div><h2>Agents</h2><ul><li><a href="../../llm.txt">llm.txt</a></li><li><a href="../project/agents.html">AGENTS.md</a></li><li><a href="agents.html">CLI and MCP</a></li><li><a href="../openapi.yaml">OpenAPI</a></li></ul></div>
-<div><h2>Project</h2><ul><li><a href="../project/changelog.html">Changelog</a></li><li><a href="../project/roadmap.html">Roadmap</a></li><li><a href="../project/security.html">Security</a></li><li><a href="https://github.com/aidenlive/Scape">Source</a></li></ul></div>
+<div><h2>Agents</h2><ul><li><a href="../../llms.txt">llms.txt</a></li><li><a href="../project/agents.html">AGENTS.md</a></li><li><a href="agents.html">CLI and MCP</a></li><li><a href="../openapi.yaml">OpenAPI</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="../project/changelog.html">Changelog</a></li><li><a href="../project/roadmap.html">Roadmap</a></li><li><a href="../project/security.html">Security</a></li><li><a href="https://github.com/stationapps/scape">Source</a></li></ul></div>
 </div>
 <p class="footer-line">© 2026 · Scape · 1.0.0 · AGPL-3.0-or-later</p>
 </div></footer>

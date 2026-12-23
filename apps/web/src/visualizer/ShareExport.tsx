@@ -1,6 +1,6 @@
 import { coverColor, tokenColor } from '../lib/tokens';
 import { useEffect, useRef, useState } from 'react';
-import { formatTime } from '@aidenlive/scape-core';
+import { formatTime } from '@stationapps/scape-core';
 import { Dialog, Segmented } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { engine } from '../audio/engine';

@@ -30,8 +30,8 @@ One native SwiftUI app, not the web client in a shell. Build, test and architect
 Requires the Android SDK (API 36) and JDK 21, or Android Studio.
 
 ```sh
-pnpm --filter @aidenlive/scape-native android         # open in Android Studio
-pnpm --filter @aidenlive/scape-native android:build   # ./gradlew assembleDebug
+pnpm --filter @stationapps/scape-native android         # open in Android Studio
+pnpm --filter @stationapps/scape-native android:build   # ./gradlew assembleDebug
 ```
 
 `AndroidManifest.xml` adds `RECORD_AUDIO`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `POST_NOTIFICATIONS`, `WAKE_LOCK`, share/view intent filters for `audio/*`, `adjustResize`, and the `MediaPlaybackService`. Edge-to-edge is handled by Capacitor's `SystemBars` (`insetsHandling: native`, `viewport-fit=cover`), so the web app's `env(safe-area-inset-*)` padding applies.

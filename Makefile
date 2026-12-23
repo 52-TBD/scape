@@ -68,7 +68,7 @@ down: ## Stop the server started by `make up`
 	@if [ -f $(RUN)/server.pid ]; then kill $$(cat $(RUN)/server.pid) 2>/dev/null || true; rm -f $(RUN)/server.pid; echo "Stopped."; else echo "Not running."; fi
 
 seed: ## Create the development accounts and demo project (docs/guides/dev-logins.md)
-	pnpm --filter @aidenlive/scape-server seed
+	pnpm --filter @stationapps/scape-server seed
 
 # ------------------------------------------------------------------ site
 site: ## Regenerate OpenAPI, design tokens, public/ and index.html

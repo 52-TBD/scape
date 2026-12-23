@@ -5,7 +5,7 @@
 - Build the Android app in CI (Android SDK) and publish signed artefacts for every platform.
 - Sign and notarise the macOS app; add a macOS UI test target alongside the iPhone and iPad journey.
 - Wire the Android `ScapeMedia` service through a device test with the screen off.
-- Move status in `station.json` from `draft` to `stable` once the native apps pass on devices.
+- Move status in `station.json` from `active` to `stable` once the native apps pass on devices.
 
 ## 1.2.0 — collaboration and studio
 
@@ -22,5 +22,4 @@
 
 ## Open questions
 
-- Repository owner: `aidenlive` today; Station places products under a 52 organization. Moving it changes the package scope and image name (ADR 0011).
 - FLAC encoding in the browser for recordings and edits, via WebAssembly.

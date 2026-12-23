@@ -1,4 +1,4 @@
-import { formatTime } from '@aidenlive/scape-core';
+import { formatTime } from '@stationapps/scape-core';
 import { engine, usePlayer, usePosition } from '../audio/engine';
 import { Icon } from '../components/Icon';
 import { Artwork, Range } from '../components/ui';

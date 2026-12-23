@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="" width="28" height="28">Scape</a>
-<nav class="site-nav" aria-label="Site"><a href="../index.html" aria-current="page">Docs</a><a href="../../design/index.html">Design</a><a href="../../system/index.html">System</a><a href="../../llm.txt">llm.txt</a><a href="../../../index.html">Get Scape</a></nav>
+<nav class="site-nav" aria-label="Site"><a href="../index.html" aria-current="page">Docs</a><a href="../../design/index.html">Design</a><a href="../../system/index.html">System</a><a href="../../llms.txt">llms.txt</a></nav>
 </div></header>
 <main id="main">
 <div class="wrap docs">
@@ -41,13 +41,13 @@
 </ul>
 <h2 id="install">Install</h2>
 <h3 id="from-source">From source</h3>
-<pre><code class="language-sh">git clone https://github.com/aidenlive/Scape.git scape &amp;&amp; cd scape
+<pre><code class="language-sh">git clone https://github.com/stationapps/scape.git scape &amp;&amp; cd scape
 pnpm i
 pnpm build
 SCAPE_DATA_DIR=/var/lib/scape pnpm start
 </code></pre>
 <h3 id="docker">Docker</h3>
-<pre><code class="language-sh">docker build -f docker/Dockerfile -t ghcr.io/aidenlive/scape .
+<pre><code class="language-sh">docker build -f docker/Dockerfile -t ghcr.io/stationapps/scape .
 docker run -d --name scape -p 8080:8080 -v scape-data:/data scape
 # or
 docker compose -f docker/docker-compose.yml up -d
@@ -130,9 +130,9 @@ rsync -a /var/lib/scape/blobs/ /backups/blobs/
 <h2 id="stems">Stems</h2>
 <p>Stem separation uses <a href="https://github.com/facebookresearch/demucs">Demucs</a> (MIT), run as a subprocess on your server. Scape detects it at startup by running <code>SCAPE_STEMS_PYTHON -c &quot;import demucs, torch&quot;</code>; <code>/api/info</code> reports <code>features.stems</code>.</p>
 <h3 id="with-docker">With Docker</h3>
-<pre><code class="language-sh">docker build -f docker/Dockerfile -t ghcr.io/aidenlive/scape .
-docker build -f docker/Dockerfile.stems -t ghcr.io/aidenlive/scape:stems .
-docker run -d -p 8080:8080 -v scape-data:/data ghcr.io/aidenlive/scape:stems
+<pre><code class="language-sh">docker build -f docker/Dockerfile -t ghcr.io/stationapps/scape .
+docker build -f docker/Dockerfile.stems -t ghcr.io/stationapps/scape:stems .
+docker run -d -p 8080:8080 -v scape-data:/data ghcr.io/stationapps/scape:stems
 # or: docker compose -f docker/docker-compose.yml build scape &amp;&amp; \
 #     docker compose -f docker/docker-compose.yml --profile stems up -d scape-stems
 </code></pre>
@@ -156,10 +156,10 @@ SCAPE_STEMS_PYTHON=/opt/demucs/bin/python pnpm start
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="footer-cols">
-<div><h2>Product</h2><ul><li><a href="../../index.html">Overview</a></li><li><a href="../../../index.html">Get Scape</a></li><li><a href="../../design/index.html">Design kit</a></li><li><a href="../../system/index.html">System</a></li></ul></div>
+<div><h2>Product</h2><ul><li><a href="../../index.html">Overview</a></li><li><a href="../../design/index.html">Design kit</a></li><li><a href="../../system/index.html">System</a></li></ul></div>
 <div><h2>Docs</h2><ul><li><a href="../index.html">Documentation</a></li><li><a href="local-development.html">Local development</a></li><li><a href="self-hosting.html">Self-hosting</a></li><li><a href="../api.html">HTTP API</a></li></ul></div>
-<div><h2>Agents</h2><ul><li><a href="../../llm.txt">llm.txt</a></li><li><a href="../project/agents.html">AGENTS.md</a></li><li><a href="agents.html">CLI and MCP</a></li><li><a href="../openapi.yaml">OpenAPI</a></li></ul></div>
-<div><h2>Project</h2><ul><li><a href="../project/changelog.html">Changelog</a></li><li><a href="../project/roadmap.html">Roadmap</a></li><li><a href="../project/security.html">Security</a></li><li><a href="https://github.com/aidenlive/Scape">Source</a></li></ul></div>
+<div><h2>Agents</h2><ul><li><a href="../../llms.txt">llms.txt</a></li><li><a href="../project/agents.html">AGENTS.md</a></li><li><a href="agents.html">CLI and MCP</a></li><li><a href="../openapi.yaml">OpenAPI</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="../project/changelog.html">Changelog</a></li><li><a href="../project/roadmap.html">Roadmap</a></li><li><a href="../project/security.html">Security</a></li><li><a href="https://github.com/stationapps/scape">Source</a></li></ul></div>
 </div>
 <p class="footer-line">© 2026 · Scape · 1.0.0 · AGPL-3.0-or-later</p>
 </div></footer>

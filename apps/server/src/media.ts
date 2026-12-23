@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { stat } from 'node:fs/promises';
-import { computePeaks, isLosslessCodec, type AudioInfo } from '@aidenlive/scape-core';
+import { computePeaks, isLosslessCodec, type AudioInfo } from '@stationapps/scape-core';
 
 export interface Media {
   available: boolean;

@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import type { Notification } from '@aidenlive/scape-core';
+import type { Notification } from '@stationapps/scape-core';
 import type { Ctx, AppEvent } from '../context.ts';
 import { requireUser } from '../http.ts';
 
