@@ -27,7 +27,7 @@ Scape/
 ├── SECURITY.md       how to report a vulnerability
 ├── CONTRIBUTORS.md   who, and how to join
 ├── station.json      the Station manifest
-├── index.html        the resource page: run, read, see, get the source (generated)
+├── index.html        redirects to public/index.html (generated)
 ├── Makefile          setup · dev · build · test · validate · up · down · seed · site · site-serve · dist · e2e · shots
 ├── .station/         the project's folder: STATUS.md and jobs/
 ├── .github/          CI, issue and pull request templates
@@ -44,7 +44,7 @@ Scape/
 ├── design/           the pinned design system, Neue 2.0.0, kept as received
 ├── docs/             README, architecture, guides/, decisions/ (ADRs), screenshots
 ├── docker/           Dockerfile, Dockerfile.stems, docker-compose.yml
-├── public/           the static public surface: landing, design kit, system graph, docs, llm.txt
+├── public/           the static public surface: landing, design kit, system graph, docs, llms.txt
 ├── tests/            e2e/: browser checks against a fresh server
 └── tools/            generators (site, design, openapi) and checks (lint, lockfile, version, logins)
 ```
@@ -54,8 +54,8 @@ Scape/
 - [Documentation overview](docs/README.md) · [Architecture](docs/architecture.md) · [Decisions](docs/decisions/)
 - Guides: [Local development](docs/guides/local-development.md) · [Self-hosting](docs/guides/self-hosting.md) · [Platforms](docs/guides/platforms.md) · [Development logins and defaults](docs/guides/dev-logins.md) · [Quality checks](docs/guides/qa.md)
 - Design system: [DESIGN.md](public/design/DESIGN.md) · [Design kit](public/design/index.html) · [Overrides](public/design/overrides.json)
-- Agents: [CLI and MCP server](docs/guides/agents.md) · [llm.txt](public/llm.txt) · [HTTP API (OpenAPI)](api/openapi.yaml)
-- Public site: [public/index.html](public/index.html) · [System graph](public/system/index.html) · [station.center/modules/scape](https://station.center/modules/scape)
+- Agents: [CLI and MCP server](docs/guides/agents.md) · [llms.txt](public/llms.txt) · [HTTP API (OpenAPI)](api/openapi.yaml)
+- Public site: [public/index.html](public/index.html) · [System graph](public/system/index.html) · [station.center/apps/scape](https://station.center/apps/scape)
 - Project: [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributors](CONTRIBUTORS.md)
 
 ## Sponsor

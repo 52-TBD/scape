@@ -149,7 +149,7 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Link(destination: URL(string: "https://github.com/aidenlive/Scape")!) { Label("Source Code (AGPL-3.0)", systemImage: "chevron.left.forwardslash.chevron.right") }
+                    Link(destination: URL(string: "https://github.com/stationapps/scape")!) { Label("Source Code (AGPL-3.0)", systemImage: "chevron.left.forwardslash.chevron.right") }
                     LabeledContent(PlatformServices.productName, value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")
                 }
 

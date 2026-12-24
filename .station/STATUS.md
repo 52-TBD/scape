@@ -1,6 +1,6 @@
 # Status
 
-Scape 1.0.0 · `draft` · 2026-11-09 · Station 1.2.1
+Scape 1.0.0 · `active` · 2026-11-09 · Station 1.0.0
 
 ## Passes
 
@@ -15,10 +15,9 @@ Scape 1.0.0 · `draft` · 2026-11-09 · Station 1.2.1
 | Item | Owner | Note |
 |---|---|---|
 | Native Apple app (iOS, iPadOS, macOS): first Xcode 27 build, tests and screenshots (job 003) | aidenlive | Written without Xcode; `make apple ios-test ios-shots` on a Mac, or CI once Actions billing works |
-| Android build on devices | aidenlive | No Android SDK where 1.0.0 was built. Status stays `draft` until it runs on devices |
+| Android build on devices | aidenlive | No Android SDK where 1.0.0 was built. Status stays `active` until it runs on devices |
 | Real Demucs separation | aidenlive | The model download was blocked in the build environment; the job pipeline and its failure path are tested |
 | Docker image build | aidenlive | Its steps were run directly, not through `docker build` |
-| Move to a 52 organization | aidenlive | `organization` is `aidenlive`, the current owner; changing it renames packages (§13) and images |
 | Sponsor | aidenlive | Slot open; README and landing page say so |
 
 ## Jobs

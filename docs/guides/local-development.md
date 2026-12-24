@@ -46,9 +46,9 @@ make down         # stop it
 
 | You edit | Then run | It regenerates |
 |---|---|---|
-| `packages/core/src/routes.ts` or `schemas.ts` | `make site` | `api/openapi.yaml`, the API pages, `public/llm.txt` |
+| `packages/core/src/routes.ts` or `schemas.ts` | `make site` | `api/openapi.yaml`, the API pages, `public/llms.txt` |
 | `public/design/overrides.json` | `make site` | Both `tokens.css` files, `tokens.json`, `public/design/DESIGN.md`, the design kit page |
-| Anything in `docs/`, `AGENTS.md`, `CHANGELOG.md`, `ROADMAP.md`, `SECURITY.md`, `CONTRIBUTORS.md` | `make site` | `public/docs/`, `public/llm.txt`, `index.html` |
+| Anything in `docs/`, `AGENTS.md`, `CHANGELOG.md`, `ROADMAP.md`, `SECURITY.md`, `CONTRIBUTORS.md` | `make site` | `public/docs/`, `public/llms.txt`, `index.html` |
 | A server route | Add it to `routes.ts` too | The server test fails until the two agree |
 
 `make validate` fails when any generated file is stale, so CI catches a forgotten `make site`.

@@ -1,5 +1,5 @@
 {
-  "name": "@aidenlive/scape-server",
+  "name": "@stationapps/scape-server",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "fastify": "^5.6.1"
   },
   "devDependencies": {
-    "@aidenlive/scape-core": "workspace:*",
+    "@stationapps/scape-core": "workspace:*",
     "@types/node": "^22.18.0",
     "esbuild": "^0.25.10",
     "tsx": "^4.20.6",

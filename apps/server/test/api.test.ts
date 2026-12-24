@@ -9,7 +9,7 @@ import type { FastifyInstance } from 'fastify';
 import { loadConfig } from '../src/config.ts';
 import { buildServer } from '../src/server.ts';
 import { CHUNK_SIZE } from '../src/crypto.ts';
-import { OPERATIONS } from '@aidenlive/scape-core';
+import { OPERATIONS } from '@stationapps/scape-core';
 
 let app: FastifyInstance;
 let dir: string;

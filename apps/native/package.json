@@ -1,12 +1,12 @@
 {
-  "name": "@aidenlive/scape-native",
+  "name": "@stationapps/scape-native",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-or-later",
   "description": "Capacitor shell for Scape's web client on Android. iOS, iPadOS and macOS are a native SwiftUI app in apps/apple.",
   "scripts": {
-    "build:web": "pnpm --filter @aidenlive/scape-web build",
+    "build:web": "pnpm --filter @stationapps/scape-web build",
     "sync": "pnpm build:web && cap sync",
     "android": "pnpm sync && cap open android",
     "android:run": "pnpm sync && cap run android",

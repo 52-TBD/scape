@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ACCEPT_AUDIO, isAudioFilename } from '@aidenlive/scape-core';
+import { ACCEPT_AUDIO, isAudioFilename } from '@stationapps/scape-core';
 import { Icon } from '../components/Icon';
 import { importFiles } from '../lib/uploads';
 import { toast } from '../lib/toast';

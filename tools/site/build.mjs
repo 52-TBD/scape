@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the public surface (STATION §6) and the root resource page (§7):
+// Builds the public surface (STATION §6) and the root redirect:
 //
 //   public/index.html          fills the marked regions of the hand-written landing page
 //   public/design/index.html   the design kit, rendered from public/design/tokens.json
@@ -7,9 +7,9 @@
 //   public/docs/**.html        docs/ + AGENTS, ROADMAP, CHANGELOG, SECURITY, CONTRIBUTORS
 //   public/docs/api.html       the HTTP API page, from api/openapi.yaml
 //   public/docs/openapi.yaml   copy of the contract
-//   public/llm.txt             the agent entry point
+//   public/llms.txt            the agent entry point
 //   public/assets/             mark, screenshots and self-hosted fonts (copied)
-//   index.html                 "Get Scape"
+//   index.html                 redirects to public/index.html
 //
 // Output is deterministic: dates come from CHANGELOG.md, never the clock.
 // `--check` compares instead of writing and fails on drift.
@@ -27,7 +27,6 @@ const RELEASE = new RegExp(`^## \\[${S.version.replace(/\./g, '\\.')}\\] - (\\d{
 if (!RELEASE) fail(`CHANGELOG.md has no "## [${S.version}] - YYYY-MM-DD" entry`);
 const YEAR = RELEASE.slice(0, 4);
 const LICENSE = S.license;
-const REQUIREMENTS = 'Node.js 22.13+, pnpm 10, ffmpeg';
 const openapiText = read('api/openapi.yaml');
 const API = YAML.parse(openapiText);
 
@@ -90,7 +89,7 @@ function titleOf(src) {
 
 // Everything the site will contain, so links between outputs can be checked.
 const SITE = new Set([
-  'index.html', 'public/index.html', 'public/llm.txt', 'public/design/index.html', 'public/system/index.html',
+  'public/index.html', 'public/llms.txt', 'public/design/index.html', 'public/system/index.html',
   'public/docs/openapi.yaml', 'public/assets/site.css', 'public/assets/mark.svg',
   ...PAGES.map((p) => p.out),
 ]);
@@ -100,8 +99,7 @@ const NAV = [
   ['Docs', 'public/docs/index.html'],
   ['Design', 'public/design/index.html'],
   ['System', 'public/system/index.html'],
-  ['llm.txt', 'public/llm.txt'],
-  ['Get Scape', 'index.html'],
+  ['llms.txt', 'public/llms.txt'],
 ];
 
 function head(page, title, description = S.purpose) {
@@ -135,9 +133,9 @@ function siteFooter(page) {
     `<li><a href="${/^https?:/.test(to) ? to : rel(page, to)}">${esc(l)}</a></li>`).join('')}</ul></div>`;
   return `<footer class="site-footer"><div class="wrap">
 <div class="footer-cols">
-${col('Product', [['Overview', 'public/index.html'], ['Get Scape', 'index.html'], ['Design kit', 'public/design/index.html'], ['System', 'public/system/index.html']])}
+${col('Product', [['Overview', 'public/index.html'], ['Design kit', 'public/design/index.html'], ['System', 'public/system/index.html']])}
 ${col('Docs', [['Documentation', 'public/docs/index.html'], ['Local development', 'public/docs/guides/local-development.html'], ['Self-hosting', 'public/docs/guides/self-hosting.html'], ['HTTP API', 'public/docs/api.html']])}
-${col('Agents', [['llm.txt', 'public/llm.txt'], ['AGENTS.md', 'public/docs/project/agents.html'], ['CLI and MCP', 'public/docs/guides/agents.html'], ['OpenAPI', 'public/docs/openapi.yaml']])}
+${col('Agents', [['llms.txt', 'public/llms.txt'], ['AGENTS.md', 'public/docs/project/agents.html'], ['CLI and MCP', 'public/docs/guides/agents.html'], ['OpenAPI', 'public/docs/openapi.yaml']])}
 ${col('Project', [['Changelog', 'public/docs/project/changelog.html'], ['Roadmap', 'public/docs/project/roadmap.html'], ['Security', 'public/docs/project/security.html'], ['Source', S.repository]])}
 </div>
 <p class="footer-line">© ${YEAR} · ${esc(S.name)} · ${esc(S.version)} · ${esc(LICENSE)}</p>
@@ -508,65 +506,15 @@ fillRegions('public/index.html', {
   start: `<pre><code>${START}</code></pre>`,
 });
 
-// ------------------------------------------------------------------ root resource page
-{
-  const out = 'index.html';
-  const mcp = JSON.stringify({ mcpServers: { scape: { command: 'node', args: ['/absolute/path/to/scape/apps/cli/bin/scape.mjs', 'mcp'], env: { SCAPE_SERVER: 'http://localhost:8080', SCAPE_TOKEN: 'paste the token from scape login' } } } }, null, 2);
-  const row = (n, title, text, links) => `<li><span class="num">${n}</span><h2>${esc(title)}</h2><div><p class="muted">${text}</p><p class="links">${links.map(([l, to]) => `<a href="${to.startsWith('http') ? to : rel(out, to)}">${esc(l)}</a>`).join('')}</p></div></li>`;
-  emit(out, `<!doctype html>
-${header(out, TOOL)}<html lang="en">
-<head>
-${head(out, `Get ${S.name}`)}
-</head>
-<body>
-${siteHeader(out, out)}
-<main id="main"><div class="wrap">
-<header class="hero"><div>
-<p class="eyebrow">Resource page</p>
-<h1 class="display">Get ${esc(S.name)}</h1>
-<p class="lead">${esc(S.purpose)}</p>
-<p class="meta-line">Version ${esc(S.version)} · released ${esc(RELEASE)} · ${esc(LICENSE)} · requires ${esc(REQUIREMENTS)}</p>
-</div></header>
-<ol class="rows">
-${row('01', 'Run it', 'Install, seed the development accounts and start the server and web app. Then open <code>http://localhost:5173</code>.', [['Local development', 'public/docs/guides/local-development.html'], ['Dev logins', 'public/docs/guides/dev-logins.html'], ['Self-hosting', 'public/docs/guides/self-hosting.html']])}
-${row('02', 'Read the docs', 'Guides, architecture, the HTTP API, decisions, and the agent entry point.', [['Documentation', 'public/docs/index.html'], ['llm.txt', 'public/llm.txt'], ['HTTP API', 'public/docs/api.html']])}
-${row('03', 'See it', 'The product, the design kit it is built from, and how its parts connect.', [['Overview', 'public/index.html'], ['Design kit', 'public/design/index.html'], ['System graph', 'public/system/index.html']])}
-${row('04', 'Get the source', `The repository, its history and rules. <code>make dist</code> writes <code>dist/${esc(S.id)}-${esc(S.version)}.zip</code> and its <code>.sha256</code> from tracked files.`, [['README', 'README.md'], ['CHANGELOG', 'CHANGELOG.md'], ['AGENTS.md', 'AGENTS.md'], ['Repository', S.repository]])}
-</ol>
-<section class="band"><h2 class="section">Commands</h2>
-<pre><code>make setup        # install from the lockfile
-make dev          # server :8080 + web app :5173, with reload
-make up           # run the built server on :8080 (make down stops it)
-make validate     # every check, in Station order
-make e2e          # browser checks against the built stack
-make site-serve   # serve this page and public/ on :4173
-make dist         # dist/${esc(S.id)}-${esc(S.version)}.zip + .sha256</code></pre>
-</section>
-<section class="band"><h2 class="section">Connect an agent</h2>
-<div class="split">
-<div><p class="muted">Add the MCP server to a client config. Run <code>scape login</code> first, or pass the server and token here. ${TOOLS.length} tools; none delete anything.</p>
-<pre><code>${esc(mcp)}</code></pre></div>
-<div><p class="muted">Or use the CLI from a script:</p>
-<pre><code>node apps/cli/bin/scape.mjs login http://localhost:8080 admin@scape.station.center
-node apps/cli/bin/scape.mjs projects --json
-node apps/cli/bin/scape.mjs note &lt;trackId&gt; "Vocal is late into the chorus" --at 1:42</code></pre>
-<p class="muted">Details: <a href="public/docs/guides/agents.html">CLI and MCP</a> · <a href="public/llm.txt">llm.txt</a></p></div>
-</div>
-</section>
-</div></main>
-<footer class="site-footer"><div class="wrap">
-<div class="footer-cols">
-<div><h2>Site</h2><ul><li><a href="public/index.html">Overview</a></li><li><a href="public/design/index.html">Design kit</a></li><li><a href="public/system/index.html">System</a></li></ul></div>
-<div><h2>Docs</h2><ul><li><a href="public/docs/index.html">Documentation</a></li><li><a href="public/llm.txt">llm.txt</a></li><li><a href="README.md">README</a></li></ul></div>
-</div>
-<p class="footer-line">© ${YEAR} · ${esc(S.name)} · ${esc(S.version)} · ${esc(LICENSE)}</p>
-</div></footer>
-</body>
-</html>
+// ------------------------------------------------------------------ root redirect
+emit('index.html', `<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>${esc(S.name)}</title>
+${header('index.html', TOOL).trim()}
+<meta http-equiv="refresh" content="0; url=public/index.html"><link rel="canonical" href="public/index.html">
+<p><a href="public/index.html">Open ${esc(S.name)}</a></p></html>
 `);
-}
 
-// ------------------------------------------------------------------ llm.txt
+// ------------------------------------------------------------------ llms.txt
 {
   const agents = read('AGENTS.md');
   const section = (name) => {
@@ -574,11 +522,11 @@ node apps/cli/bin/scape.mjs note &lt;trackId&gt; "Vocal is late into the chorus"
     if (!m) fail(`AGENTS.md lacks "## ${name}"`);
     return m[1].trim();
   };
-  const pages = [...SITE].filter((p) => p === 'index.html' || (p.startsWith('public/') && /\.(html|txt|yaml)$/.test(p))).sort()
+  const pages = [...SITE].filter((p) => p.startsWith('public/') && /\.(html|txt|yaml)$/.test(p)).sort()
     .map((p) => `- ${p}${PAGES.find((x) => x.out === p) ? ` — ${PAGES.find((x) => x.out === p).title}` : ''}`);
   const ops = [];
   for (const [path, item] of Object.entries(API.paths)) for (const [m, op] of Object.entries(item)) ops.push(`- ${m.toUpperCase()} ${path} — ${op.summary}`);
-  const txt = `${header('public/llm.txt', TOOL)}# ${S.name}
+  const txt = `${header('public/llms.txt', TOOL)}# ${S.name}
 
 > ${S.purpose}
 
@@ -612,7 +560,7 @@ ${TOOLS.map((t) => `- ${t.name} — ${t.description}${t.annotations?.readOnlyHin
 
 ${ops.join('\n')}
 `;
-  emit('public/llm.txt', txt);
+  emit('public/llms.txt', txt);
 }
 
 if (broken.length) {

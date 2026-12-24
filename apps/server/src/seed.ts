@@ -3,8 +3,8 @@
  * accounts and one shared demo project. Idempotent: run it as often as you
  * like. Every value here is listed in docs/guides/dev-logins.md.
  *
- *   pnpm --filter @aidenlive/scape-server seed           # uses SCAPE_DATA_DIR (default ./data)
- *   SCAPE_DATA_DIR=/tmp/scape pnpm --filter @aidenlive/scape-server seed
+ *   pnpm --filter @stationapps/scape-server seed           # uses SCAPE_DATA_DIR (default ./data)
+ *   SCAPE_DATA_DIR=/tmp/scape pnpm --filter @stationapps/scape-server seed
  */
 import { randomUUID } from 'node:crypto';
 import { loadConfig } from './config.ts';

@@ -7,7 +7,7 @@ Scape is three layers sharing one domain model (`packages/core`):
 - **Apple client** (`apps/apple`) — one native SwiftUI app for iOS, iPadOS and macOS on the same HTTP contract, with no web view: ScapeKit (models, client, offline store, sync) and AVAudioEngine playback. See [the Apple guide](guides/apple.md), [0013](decisions/0013-native-ios-app.md) and [0014](decisions/0014-native-macos-app.md).
 - **Android shell** (`apps/native`) — Capacitor wraps the web build and adds OS integration.
 - **Agent surfaces** (`apps/cli`) — the `scape` command line and an MCP server over stdio, both clients of the same HTTP API.
-- **Public surface** (`public/`) — a static site with no server: landing page, design kit, system graph, documentation built from `docs/`, and `llm.txt`.
+- **Public surface** (`public/`) — a static site with no server: landing page, design kit, system graph, documentation built from `docs/`, and `llms.txt`.
 
 ## Data model
 
@@ -122,7 +122,7 @@ Email + password (scrypt, N=2¹⁵) issuing random bearer tokens stored hashed i
 | Contract | Source | Consumers |
 |---|---|---|
 | Domain records | `models.ts` | Server storage, sync, every client, the CLI |
-| HTTP routes | `routes.ts` (method, path, auth, body and response schema names) | `api/openapi.yaml`, the API reference page, `public/llm.txt`, and a server test that fails when a registered route is missing from the table or the reverse |
+| HTTP routes | `routes.ts` (method, path, auth, body and response schema names) | `api/openapi.yaml`, the API reference page, `public/llms.txt`, and a server test that fails when a registered route is missing from the table or the reverse |
 | JSON schemas | `schemas.ts` | `api/openapi.yaml` components |
 | Permissions | `permissions.ts` | Server authorisation, client affordances |
 | Settings | `settings.ts` | Server storage, client preferences |

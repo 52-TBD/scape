@@ -1,4 +1,4 @@
-import { CLIENT_HEADER, type ApiError, type AudioInfo, type UploadResponse } from '@aidenlive/scape-core';
+import { CLIENT_HEADER, type ApiError, type AudioInfo, type UploadResponse } from '@stationapps/scape-core';
 import { platform } from './platform';
 
 /**

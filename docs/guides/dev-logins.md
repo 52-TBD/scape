@@ -4,7 +4,7 @@ Every account, password, secret, port and setting Scape uses out of the box, whe
 
 ## Seeded accounts
 
-`pnpm --filter @aidenlive/scape-server seed` (or `make seed`) creates these in the current data directory. The command is idempotent and refuses to run with `NODE_ENV=production` unless given `--force`. No such mailboxes exist.
+`pnpm --filter @stationapps/scape-server seed` (or `make seed`) creates these in the current data directory. The command is idempotent and refuses to run with `NODE_ENV=production` unless given `--force`. No such mailboxes exist.
 
 | Account | Password | Role | Set in | Production |
 |---|---|---|---|---|

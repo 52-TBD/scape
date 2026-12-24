@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="" width="28" height="28">Scape</a>
-<nav class="site-nav" aria-label="Site"><a href="../index.html" aria-current="page">Docs</a><a href="../../design/index.html">Design</a><a href="../../system/index.html">System</a><a href="../../llm.txt">llm.txt</a><a href="../../../index.html">Get Scape</a></nav>
+<nav class="site-nav" aria-label="Site"><a href="../index.html" aria-current="page">Docs</a><a href="../../design/index.html">Design</a><a href="../../system/index.html">System</a><a href="../../llms.txt">llms.txt</a></nav>
 </div></header>
 <main id="main">
 <div class="wrap docs">
@@ -37,7 +37,7 @@
 <li>Build the Android app in CI (Android SDK) and publish signed artefacts for every platform.</li>
 <li>Sign and notarise the macOS app; add a macOS UI test target alongside the iPhone and iPad journey.</li>
 <li>Wire the Android <code>ScapeMedia</code> service through a device test with the screen off.</li>
-<li>Move status in <code>station.json</code> from <code>draft</code> to <code>stable</code> once the native apps pass on devices.</li>
+<li>Move status in <code>station.json</code> from <code>active</code> to <code>stable</code> once the native apps pass on devices.</li>
 </ul>
 <h2 id="120-collaboration-and-studio">1.2.0 — collaboration and studio</h2>
 <ul>
@@ -54,7 +54,6 @@
 </ul>
 <h2 id="open-questions">Open questions</h2>
 <ul>
-<li>Repository owner: <code>aidenlive</code> today; Station places products under a 52 organization. Moving it changes the package scope and image name (ADR 0011).</li>
 <li>FLAC encoding in the browser for recordings and edits, via WebAssembly.</li>
 </ul>
 
@@ -66,10 +65,10 @@
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="footer-cols">
-<div><h2>Product</h2><ul><li><a href="../../index.html">Overview</a></li><li><a href="../../../index.html">Get Scape</a></li><li><a href="../../design/index.html">Design kit</a></li><li><a href="../../system/index.html">System</a></li></ul></div>
+<div><h2>Product</h2><ul><li><a href="../../index.html">Overview</a></li><li><a href="../../design/index.html">Design kit</a></li><li><a href="../../system/index.html">System</a></li></ul></div>
 <div><h2>Docs</h2><ul><li><a href="../index.html">Documentation</a></li><li><a href="../guides/local-development.html">Local development</a></li><li><a href="../guides/self-hosting.html">Self-hosting</a></li><li><a href="../api.html">HTTP API</a></li></ul></div>
-<div><h2>Agents</h2><ul><li><a href="../../llm.txt">llm.txt</a></li><li><a href="agents.html">AGENTS.md</a></li><li><a href="../guides/agents.html">CLI and MCP</a></li><li><a href="../openapi.yaml">OpenAPI</a></li></ul></div>
-<div><h2>Project</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="security.html">Security</a></li><li><a href="https://github.com/aidenlive/Scape">Source</a></li></ul></div>
+<div><h2>Agents</h2><ul><li><a href="../../llms.txt">llms.txt</a></li><li><a href="agents.html">AGENTS.md</a></li><li><a href="../guides/agents.html">CLI and MCP</a></li><li><a href="../openapi.yaml">OpenAPI</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="security.html">Security</a></li><li><a href="https://github.com/stationapps/scape">Source</a></li></ul></div>
 </div>
 <p class="footer-line">© 2026 · Scape · 1.0.0 · AGPL-3.0-or-later</p>
 </div></footer>

@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="" width="28" height="28">Scape</a>
-<nav class="site-nav" aria-label="Site"><a href="index.html" aria-current="page">Docs</a><a href="../design/index.html">Design</a><a href="../system/index.html">System</a><a href="../llm.txt">llm.txt</a><a href="../../index.html">Get Scape</a></nav>
+<nav class="site-nav" aria-label="Site"><a href="index.html" aria-current="page">Docs</a><a href="../design/index.html">Design</a><a href="../system/index.html">System</a><a href="../llms.txt">llms.txt</a></nav>
 </div></header>
 <main id="main">
 <div class="wrap docs">
@@ -39,7 +39,7 @@
 <li><strong>Apple client</strong> (<code>apps/apple</code>) — one native SwiftUI app for iOS, iPadOS and macOS on the same HTTP contract, with no web view: ScapeKit (models, client, offline store, sync) and AVAudioEngine playback. See <a href="guides/apple.html">the Apple guide</a>, <a href="decisions/0013-native-ios-app.html">0013</a> and <a href="decisions/0014-native-macos-app.html">0014</a>.</li>
 <li><strong>Android shell</strong> (<code>apps/native</code>) — Capacitor wraps the web build and adds OS integration.</li>
 <li><strong>Agent surfaces</strong> (<code>apps/cli</code>) — the <code>scape</code> command line and an MCP server over stdio, both clients of the same HTTP API.</li>
-<li><strong>Public surface</strong> (<code>public/</code>) — a static site with no server: landing page, design kit, system graph, documentation built from <code>docs/</code>, and <code>llm.txt</code>.</li>
+<li><strong>Public surface</strong> (<code>public/</code>) — a static site with no server: landing page, design kit, system graph, documentation built from <code>docs/</code>, and <code>llms.txt</code>.</li>
 </ul>
 <h2 id="data-model">Data model</h2>
 <p>Synced records (<code>folders</code>, <code>projects</code>, <code>tracks</code>, <code>versions</code>, <code>collections</code>, <code>collectionItems</code>, <code>comments</code>, <code>members</code>, <code>shareLinks</code>, <code>stemJobs</code>, <code>stems</code>) share a base shape:</p>
@@ -117,7 +117,7 @@ server change ─► SSE &quot;sync&quot; event ─► GET /api/sync/pull?since=
 <p><code>packages/core</code> is the schema package and the source of truth.</p>
 <div class="table"><table><thead><tr><th>Contract</th><th>Source</th><th>Consumers</th></tr></thead><tbody>
 <tr><td>Domain records</td><td><code>models.ts</code></td><td>Server storage, sync, every client, the CLI</td></tr>
-<tr><td>HTTP routes</td><td><code>routes.ts</code> (method, path, auth, body and response schema names)</td><td><code>api/openapi.yaml</code>, the API reference page, <code>public/llm.txt</code>, and a server test that fails when a registered route is missing from the table or the reverse</td></tr>
+<tr><td>HTTP routes</td><td><code>routes.ts</code> (method, path, auth, body and response schema names)</td><td><code>api/openapi.yaml</code>, the API reference page, <code>public/llms.txt</code>, and a server test that fails when a registered route is missing from the table or the reverse</td></tr>
 <tr><td>JSON schemas</td><td><code>schemas.ts</code></td><td><code>api/openapi.yaml</code> components</td></tr>
 <tr><td>Permissions</td><td><code>permissions.ts</code></td><td>Server authorisation, client affordances</td></tr>
 <tr><td>Settings</td><td><code>settings.ts</code></td><td>Server storage, client preferences</td></tr>
@@ -143,10 +143,10 @@ server change ─► SSE &quot;sync&quot; event ─► GET /api/sync/pull?since=
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="footer-cols">
-<div><h2>Product</h2><ul><li><a href="../index.html">Overview</a></li><li><a href="../../index.html">Get Scape</a></li><li><a href="../design/index.html">Design kit</a></li><li><a href="../system/index.html">System</a></li></ul></div>
+<div><h2>Product</h2><ul><li><a href="../index.html">Overview</a></li><li><a href="../design/index.html">Design kit</a></li><li><a href="../system/index.html">System</a></li></ul></div>
 <div><h2>Docs</h2><ul><li><a href="index.html">Documentation</a></li><li><a href="guides/local-development.html">Local development</a></li><li><a href="guides/self-hosting.html">Self-hosting</a></li><li><a href="api.html">HTTP API</a></li></ul></div>
-<div><h2>Agents</h2><ul><li><a href="../llm.txt">llm.txt</a></li><li><a href="project/agents.html">AGENTS.md</a></li><li><a href="guides/agents.html">CLI and MCP</a></li><li><a href="openapi.yaml">OpenAPI</a></li></ul></div>
-<div><h2>Project</h2><ul><li><a href="project/changelog.html">Changelog</a></li><li><a href="project/roadmap.html">Roadmap</a></li><li><a href="project/security.html">Security</a></li><li><a href="https://github.com/aidenlive/Scape">Source</a></li></ul></div>
+<div><h2>Agents</h2><ul><li><a href="../llms.txt">llms.txt</a></li><li><a href="project/agents.html">AGENTS.md</a></li><li><a href="guides/agents.html">CLI and MCP</a></li><li><a href="openapi.yaml">OpenAPI</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="project/changelog.html">Changelog</a></li><li><a href="project/roadmap.html">Roadmap</a></li><li><a href="project/security.html">Security</a></li><li><a href="https://github.com/stationapps/scape">Source</a></li></ul></div>
 </div>
 <p class="footer-line">© 2026 · Scape · 1.0.0 · AGPL-3.0-or-later</p>
 </div></footer>

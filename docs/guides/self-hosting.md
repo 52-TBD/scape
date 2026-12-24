@@ -13,7 +13,7 @@ Scape is a single Node.js process. It stores records in SQLite, audio in an encr
 ### From source
 
 ```sh
-git clone https://github.com/aidenlive/Scape.git scape && cd scape
+git clone https://github.com/stationapps/scape.git scape && cd scape
 pnpm i
 pnpm build
 SCAPE_DATA_DIR=/var/lib/scape pnpm start
@@ -22,7 +22,7 @@ SCAPE_DATA_DIR=/var/lib/scape pnpm start
 ### Docker
 
 ```sh
-docker build -f docker/Dockerfile -t ghcr.io/aidenlive/scape .
+docker build -f docker/Dockerfile -t ghcr.io/stationapps/scape .
 docker run -d --name scape -p 8080:8080 -v scape-data:/data scape
 # or
 docker compose -f docker/docker-compose.yml up -d
@@ -135,9 +135,9 @@ Stem separation uses [Demucs](https://github.com/facebookresearch/demucs) (MIT),
 ### With Docker
 
 ```sh
-docker build -f docker/Dockerfile -t ghcr.io/aidenlive/scape .
-docker build -f docker/Dockerfile.stems -t ghcr.io/aidenlive/scape:stems .
-docker run -d -p 8080:8080 -v scape-data:/data ghcr.io/aidenlive/scape:stems
+docker build -f docker/Dockerfile -t ghcr.io/stationapps/scape .
+docker build -f docker/Dockerfile.stems -t ghcr.io/stationapps/scape:stems .
+docker run -d -p 8080:8080 -v scape-data:/data ghcr.io/stationapps/scape:stems
 # or: docker compose -f docker/docker-compose.yml build scape && \
 #     docker compose -f docker/docker-compose.yml --profile stems up -d scape-stems
 ```
