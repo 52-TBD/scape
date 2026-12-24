@@ -1,6 +1,9 @@
 # 001 · Scape 1.0 build
 
-Status: DONE · Owner: aidenlive · Opened 2026-11-09 · Closed 2026-11-09
+Status: DONE
+Owner: Nathan
+
+Opened 2026-11-09 · Closed 2026-11-09
 
 ## Objective
 
