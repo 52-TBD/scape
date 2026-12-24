@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "description": "Capacitor shell for Scape's web client on Android. iOS, iPadOS and macOS are a native SwiftUI app in apps/apple.",
   "scripts": {
     "build:web": "pnpm --filter @stationapps/scape-web build",

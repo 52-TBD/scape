@@ -306,7 +306,7 @@ function AboutSection() {
     <Group id="about" title="About">
       <Row title="Server" desc={serverUrl() || location.origin}><span className="badge">{platform.clientName}</span></Row>
       <Row title="Server capabilities" desc={f ? `ffmpeg ${f.ffmpeg ? 'available — all formats, lossless renditions' : 'missing — browser-playable formats only'} · stems ${f.stems ? 'enabled' : 'not installed'} · max upload ${formatBytes(f.maxUploadBytes)}` : 'Offline'}><span /></Row>
-      <Row title="Scape" desc="Free and open-source software (AGPL-3.0). Self-hosted; your audio never leaves your server."><a className="btn btn-sm btn-ghost" href="https://github.com/stationapps/scape" target="_blank" rel="noopener noreferrer"><Icon name="external" size={14} />Source</a></Row>
+      <Row title="Scape" desc="Free and open-source software (MIT). Self-hosted; your audio never leaves your server."><a className="btn btn-sm btn-ghost" href="https://github.com/stationapps/scape" target="_blank" rel="noopener noreferrer"><Icon name="external" size={14} />Source</a></Row>
     </Group>
   );
 }

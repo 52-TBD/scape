@@ -5,8 +5,8 @@ info:
   version: 1.0.0
   summary: "A self-hosted home for unreleased music: upload, version, listen, annotate, separate stems and share privately, on the web, iOS, iPadOS, Android and macOS."
   license:
-    name: AGPL-3.0-or-later
-    identifier: AGPL-3.0-or-later
+    name: MIT
+    identifier: MIT
 servers:
   - url: http://localhost:8080
     description: Local development

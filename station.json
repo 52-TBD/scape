@@ -19,6 +19,6 @@
     "design/systems/neue/2.0.0/DESIGN.md",
     "design/systems/neue/2.0.0/SHA256SUMS"
   ],
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "repository": "https://github.com/stationapps/scape"
 }

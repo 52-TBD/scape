@@ -1,6 +1,6 @@
 # 0001. License Scape under AGPL-3.0-or-later
 
-Status: Accepted · 2026-11-09
+Status: Superseded by [0015](0015-mit-license.md) · 2026-12-24 (accepted 2026-11-09)
 
 ## Context
 

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Scape — the open-source home for music in progress.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "packageManager": "pnpm@10.18.0",
   "engines": {
     "node": ">=22.13"
