@@ -1,6 +1,9 @@
 # 002 · Station 1.2.1 conformance
 
-Status: DONE · Owner: aidenlive · Opened 2026-11-09
+Status: DONE
+Owner: Nathan
+
+Opened 2026-11-09
 
 ## Objective
 

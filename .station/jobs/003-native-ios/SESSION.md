@@ -1,8 +1,9 @@
 # 003 · Native Apple app (iOS, iPadOS, macOS)
 
 Status: ACTIVE
+Owner: Nathan
 
-## Brief
+## Objective
 
 Audit the iOS app and rebuild it as a native iOS 27 app following the Apple agent guide (`52-agents/@apple.xml`). The requirements:
 - Liquid Glass and system navigation;
@@ -13,16 +14,7 @@ Audit the iOS app and rebuild it as a native iOS 27 app following the Apple agen
 
 Follow-up (2026-11-27): macOS was still the Tauri web view and showed layout shift. The person asked for real native iOS 27 and macOS 27 Liquid Glass apps.
 
-## Decisions
-
-- SwiftUI app plus the ScapeKit package, on the existing HTTP contract (ADR 0013).
-- Records are kept as the server's JSON in a file-backed store rather than in SwiftData, so unknown fields round-trip and the sync rules match the web client exactly.
-- Playback uses AVAudioEngine on local files. The server gains an `aac` rendition for metered networks.
-- macOS is the same SwiftUI target built for `macosx` (not Catalyst), with a Mac shape: a sidebar, a glass player bar, a Now Playing window, a Settings scene and menu commands (ADR 0014). Platform differences live in `Scape/Platform/Platform.swift`. Tauri is archived.
-- Deployment targets are iOS 26 and macOS 26, built with the 27 SDKs. The iOS 27-only SwiftUI APIs announced at WWDC26 weren't used because their signatures couldn't be checked here.
-- Verification path: the person chose "write it unverified". GitHub Actions jobs don't start (billing), and this environment has no Xcode.
-
-## Done
+## Completed
 
 - `apps/apple` (was `apps/ios`): an Xcode project with folder-synchronised groups, the ScapeKit package and its tests, the app (App, Data, Audio, Services, Components, Design, Features) and UI tests with a screenshot script.
 - `tools/design/swift.mjs`: Swift tokens generated and drift-checked in `make validate`.
@@ -34,9 +26,22 @@ Follow-up (2026-11-27): macOS was still the Tauri web view and showed layout shi
 
 The first compile with Xcode 27 for both iOS and macOS, fixing whatever it reports, then running the tests and screenshots.
 
-## Blocked
+## Blockers
 
 The build, tests and screenshots need macOS with Xcode 27. Either GitHub Actions billing must be fixed (the macOS job is in CI), or the person runs `make apple ios-test ios-shots` themselves.
+
+## Decisions
+
+- SwiftUI app plus the ScapeKit package, on the existing HTTP contract (ADR 0013).
+- Records are kept as the server's JSON in a file-backed store rather than in SwiftData, so unknown fields round-trip and the sync rules match the web client exactly.
+- Playback uses AVAudioEngine on local files. The server gains an `aac` rendition for metered networks.
+- macOS is the same SwiftUI target built for `macosx` (not Catalyst), with a Mac shape: a sidebar, a glass player bar, a Now Playing window, a Settings scene and menu commands (ADR 0014). Platform differences live in `Scape/Platform/Platform.swift`. Tauri is archived.
+- Deployment targets are iOS 26 and macOS 26, built with the 27 SDKs. The iOS 27-only SwiftUI APIs announced at WWDC26 weren't used because their signatures couldn't be checked here.
+- Verification path: the person chose "write it unverified". GitHub Actions jobs don't start (billing), and this environment has no Xcode.
+
+## Files changed
+
+None recorded.
 
 ## Verification
 
