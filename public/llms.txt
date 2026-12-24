@@ -5,7 +5,7 @@
 
 Version: 1.0.0 (2026-11-09)
 Status: active
-License: AGPL-3.0-or-later
+License: MIT
 Repository: https://github.com/stationapps/scape
 Paths below are relative to the repository root; on the site, public/ is the root.
 
@@ -30,6 +30,7 @@ Paths below are relative to the repository root; on the site, public/ is the roo
 - public/docs/decisions/0012-neutral-oklch-palette.html — 0012. A neutral OKLCH palette and Geist, replacing the warm editorial look
 - public/docs/decisions/0013-native-ios-app.html — 0013. A native SwiftUI app for iOS and iPadOS
 - public/docs/decisions/0014-native-macos-app.html — 0014. macOS joins the native SwiftUI app
+- public/docs/decisions/0015-mit-license.html — 0015. License Scape under MIT
 - public/docs/decisions/index.html — Decisions
 - public/docs/guides/agents.html — Command line and MCP server
 - public/docs/guides/apple.html — iOS, iPadOS and macOS

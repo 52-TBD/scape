@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "scripts": {
     "dev": "SCAPE_DATA_DIR=${SCAPE_DATA_DIR:-./data} tsx watch src/index.ts",
     "build": "node build.mjs",

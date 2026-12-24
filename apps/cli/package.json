@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "description": "Scape command line and MCP server: read and manage a Scape library from a terminal or an AI agent.",
   "bin": {
     "scape": "./bin/scape.mjs"

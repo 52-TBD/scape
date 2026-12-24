@@ -23,7 +23,7 @@ Scape/
 ├── AGENTS.md         for an AI agent: what to read, run, and never do
 ├── ROADMAP.md        what is next, by version
 ├── CHANGELOG.md      what changed, by version
-├── LICENSE           AGPL-3.0-or-later, © FiftyTwo Software, Inc.
+├── LICENSE           MIT, © FiftyTwo Software, Inc.
 ├── SECURITY.md       how to report a vulnerability
 ├── CONTRIBUTORS.md   who, and how to join
 ├── station.json      the Station manifest

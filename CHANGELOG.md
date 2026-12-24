@@ -4,6 +4,9 @@ All notable changes, by version. Dates are UTC.
 
 ## [Unreleased]
 
+### Licence
+- Scape is under the MIT licence; it was AGPL-3.0-or-later. ADR 0015.
+
 ### macOS
 - The native SwiftUI app now builds for macOS and replaces the Tauri web view, which caused layout shift. It isn't Catalyst or the iPad app on Mac. It has:
   - a source-list sidebar and a Liquid Glass player bar with transport, a seekable waveform, loop, output and queue;

@@ -68,7 +68,7 @@ const doc = {
     title: `${station.name} API`,
     version: station.version,
     summary: station.purpose,
-    license: { name: 'AGPL-3.0-or-later', identifier: 'AGPL-3.0-or-later' },
+    license: { name: 'MIT', identifier: 'MIT' },
   },
   servers: [{ url: 'http://localhost:8080', description: 'Local development' }],
   tags: usedTags.map((t) => ({ name: t })),
